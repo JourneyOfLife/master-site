@@ -233,54 +233,65 @@ These configurations must be correctly set for each environment (Staging, Produc
 
 ---
 
-Okay, proceeding with the next phase based on the provided knowledge base and the meticulous deployment plan.
 
-Phase N: Post-Deployment Monitoring & Validation for journey-of-life.site
-Following the successful deployment as per the DEPLOYMENT.md guide, continuous monitoring and validation are essential to ensure the "Journey of Life" platform meets its ambitious goals of unifying and transforming digital presence for faith-based institutions and community services across the EU.
+## Phase N: Post-Deployment Monitoring & Validation for `journey-of-life.site`
 
-6.1. Initial Post-Deployment Monitoring (First 24 Hours)
+Following the successful deployment as per the `DEPLOYMENT.md` guide, continuous monitoring and validation are essential to ensure the "Journey of Life" platform meets its ambitious goals of unifying and transforming digital presence for faith-based institutions and community services across the EU.
+
+### 6.1. Initial Post-Deployment Monitoring (First 24 Hours)
+
 This phase focuses on immediate stability and error detection after the deployment window.
 
-6.1.1 System Health Checks:
-a. Server Resources: Monitor CPU, memory, and disk I/O on the 1C-Bitrix/Bitrix24 server. Ensure the new frontend assets haven't introduced unexpected resource consumption.
-b. Application Logs: Continuously monitor the 1C-Bitrix/Bitrix24 application logs (as checked in 3.4.1-3.4.5) for any errors occurring after the deployment timestamp. Pay close attention to errors related to the new static assets or integration points.
-c. Web Server Logs: Similarly, monitor the web server logs (Apache/Nginx) for 404s, 500s, or other errors related to the new asset paths or increased traffic patterns.
-d. Availability: Implement or confirm automated uptime monitoring for https://journey-of-life.site/ (and language variants if applicable) to alert immediately if the site becomes inaccessible.
-6.1.2 Functional Smoke Tests:
-a. Core Pages: Automatically or manually revisit the Home, About, Services, and Pricing pages across different browsers (Chrome, Firefox, Safari, Edge) and devices (Desktop, Tablet, Mobile) to ensure consistent rendering and core functionality.
-b. Form Submissions: Perform a few test submissions on the Booking Form and Donate page (using non-real data) to ensure the data flow into the Bitrix24 CRM is functioning as expected. Check the Bitrix24 CRM for these test entries.
-6.1.3 Performance Baseline:
-a. Page Load Speed: Use tools like Google PageSpeed Insights, GTmetrix, or Lighthouse to re-check the performance of key pages (e.g., Home, Service Landing). Record these scores as the new baseline for this deployment.
-b. Core Web Vitals: Specifically monitor Core Web Vitals (LCP, FID, CLS) using browser dev tools or web performance monitoring tools. Aim for "Good" scores across the board.
-6.2. Ongoing Monitoring & Validation (Beyond 24 Hours)
+1.  **6.1.1 System Health Checks:**
+    *   **a. Server Resources:** Monitor CPU, memory, and disk I/O on the 1C-Bitrix/Bitrix24 server. Ensure the new frontend assets haven't introduced unexpected resource consumption.
+    *   **b. Application Logs:** Continuously monitor the 1C-Bitrix/Bitrix24 application logs (as checked in 3.4.1-3.4.5) for any errors occurring *after* the deployment timestamp. Pay close attention to errors related to the new static assets or integration points.
+    *   **c. Web Server Logs:** Similarly, monitor the web server logs (Apache/Nginx) for 404s, 500s, or other errors related to the new asset paths or increased traffic patterns.
+    *   **d. Availability:** Implement or confirm automated uptime monitoring for `https://journey-of-life.site/` (and language variants if applicable) to alert immediately if the site becomes inaccessible.
+
+2.  **6.1.2 Functional Smoke Tests:**
+    *   **a. Core Pages:** Automatically or manually revisit the Home, About, Services, and Pricing pages across different browsers (Chrome, Firefox, Safari, Edge) and devices (Desktop, Tablet, Mobile) to ensure consistent rendering and core functionality.
+    *   **b. Form Submissions:** Perform a few test submissions on the Booking Form and Donate page (using non-real data) to ensure the data flow into the Bitrix24 CRM is functioning as expected. Check the Bitrix24 CRM for these test entries.
+
+3.  **6.1.3 Performance Baseline:**
+    *   **a. Page Load Speed:** Use tools like Google PageSpeed Insights, GTmetrix, or Lighthouse to re-check the performance of key pages (e.g., Home, Service Landing). Record these scores as the new baseline for this deployment.
+    *   **b. Core Web Vitals:** Specifically monitor Core Web Vitals (LCP, FID, CLS) using browser dev tools or web performance monitoring tools. Aim for "Good" scores across the board.
+
+### 6.2. Ongoing Monitoring & Validation (Beyond 24 Hours)
+
 This phase establishes long-term health, user engagement, and goal alignment.
 
-6.2.1 User Engagement & Analytics:
-a. Traffic Analysis: Monitor Google Analytics (or equivalent) for journey-of-life.site/. Track metrics like:
-Overall traffic volume and trends.
-Traffic sources (organic search, referrals, direct).
-Geographic distribution (focusing on EU countries).
-Page views and unique page views for key sections (e.g., specific service landings like Parish Websites, Funeral Services).
-Bounce rate and average session duration.
-Goal completions (e.g., form submissions, e-commerce transactions if implemented).
-b. User Flow: Analyze user paths through the site to see if they align with intended journeys (e.g., visiting a service page -> clicking CTA -> booking/donating).
-c. Mobile Performance: Monitor mobile-specific metrics and user experience, as mobile access is crucial for many community members.
-6.2.2 Technical Performance & SEO:
-a. Search Engine Indexing: Use Google Search Console to monitor:
-Index coverage (ensuring new pages/updates are being indexed).
-Search queries and impressions for target keywords related to Catholic churches, funeral services, cemetery care in EU languages.
-Crawl errors or security issues reported by Google.
-b. Security Monitoring: Implement or ensure existing security monitoring tools are active, checking for potential vulnerabilities or attacks targeting the website or the underlying 1C-Bitrix/Bitrix24 platform.
-c. CDN Performance (if applicable): If static assets are served via a CDN, monitor its hit/miss ratios, uptime, and performance.
-6.2.3 Platform Integration Validation:
-a. CRM Data Flow: Regularly check the Bitrix24 CRM to ensure leads generated from the website (Booking Form, Contact Form) are flowing in correctly, with accurate data and appropriate status assignments.
-b. E-commerce Transactions (if applicable): If the Online Store is active, monitor transaction success rates, payment gateway logs, and inventory synchronization (if relevant).
-c. Donation Tracking (if applicable): Verify that donations recorded on the frontend are correctly tracked and reflected in the blockchain donation system (as far as the frontend integration is concerned).
-6.2.4 Compliance & Catholic Values Alignment:
-a. GDPR Compliance: Regularly review data handling practices, especially concerning form submissions and user accounts. Ensure consent mechanisms (if implemented) are functioning correctly. Monitor for any data subject requests.
-b. Content Alignment: Periodically review the content displayed on the site (especially user-generated content if any, though primarily CMS content) to ensure it remains aligned with Catholic values and the platform's intended purpose. This might involve manual checks or basic content moderation tools if user interaction features are added later.
-6.3. Feedback Loop & Iterative Improvement
-6.3.1 User Feedback: Implement mechanisms to gather user feedback (e.g., simple contact forms, user surveys embedded in the site or sent post-interaction via Bitrix24).
-6.3.2 Data Analysis: Regularly analyze the collected data (analytics, CRM, performance logs, feedback) to identify bottlenecks, popular features, areas for improvement, and opportunities for growth.
-6.3.3 Iterative Development: Use insights from monitoring and feedback to prioritize updates and features for future development cycles, ensuring the platform continuously evolves to better serve its mission of connecting and empowering the 250k churches, 150k funeral homes, and 50k cemetery services.
+1.  **6.2.1 User Engagement & Analytics:**
+    *   **a. Traffic Analysis:** Monitor Google Analytics (or equivalent) for `journey-of-life.site/`. Track metrics like:
+        *   Overall traffic volume and trends.
+        *   Traffic sources (organic search, referrals, direct).
+        *   Geographic distribution (focusing on EU countries).
+        *   Page views and unique page views for key sections (e.g., specific service landings like Parish Websites, Funeral Services).
+        *   Bounce rate and average session duration.
+        *   Goal completions (e.g., form submissions, e-commerce transactions if implemented).
+    *   **b. User Flow:** Analyze user paths through the site to see if they align with intended journeys (e.g., visiting a service page -> clicking CTA -> booking/donating).
+    *   **c. Mobile Performance:** Monitor mobile-specific metrics and user experience, as mobile access is crucial for many community members.
+
+2.  **6.2.2 Technical Performance & SEO:**
+    *   **a. Search Engine Indexing:** Use Google Search Console to monitor:
+        *   Index coverage (ensuring new pages/updates are being indexed).
+        *   Search queries and impressions for target keywords related to Catholic churches, funeral services, cemetery care in EU languages.
+        *   Crawl errors or security issues reported by Google.
+    *   **b. Security Monitoring:** Implement or ensure existing security monitoring tools are active, checking for potential vulnerabilities or attacks targeting the website or the underlying 1C-Bitrix/Bitrix24 platform.
+    *   **c. CDN Performance (if applicable):** If static assets are served via a CDN, monitor its hit/miss ratios, uptime, and performance.
+
+3.  **6.2.3 Platform Integration Validation:**
+    *   **a. CRM Data Flow:** Regularly check the Bitrix24 CRM to ensure leads generated from the website (Booking Form, Contact Form) are flowing in correctly, with accurate data and appropriate status assignments.
+    *   **b. E-commerce Transactions (if applicable):** If the Online Store is active, monitor transaction success rates, payment gateway logs, and inventory synchronization (if relevant).
+    *   **c. Donation Tracking (if applicable):** Verify that donations recorded on the frontend are correctly tracked and reflected in the blockchain donation system (as far as the frontend integration is concerned).
+
+4.  **6.2.4 Compliance & Catholic Values Alignment:**
+    *   **a. GDPR Compliance:** Regularly review data handling practices, especially concerning form submissions and user accounts. Ensure consent mechanisms (if implemented) are functioning correctly. Monitor for any data subject requests.
+    *   **b. Content Alignment:** Periodically review the content displayed on the site (especially user-generated content if any, though primarily CMS content) to ensure it remains aligned with Catholic values and the platform's intended purpose. This might involve manual checks or basic content moderation tools if user interaction features are added later.
+
+### 6.3. Feedback Loop & Iterative Improvement
+
+*   **6.3.1 User Feedback:** Implement mechanisms to gather user feedback (e.g., simple contact forms, user surveys embedded in the site or sent post-interaction via Bitrix24).
+*   **6.3.2 Data Analysis:** Regularly analyze the collected data (analytics, CRM, performance logs, feedback) to identify bottlenecks, popular features, areas for improvement, and opportunities for growth.
+*   **6.3.3 Iterative Development:** Use insights from monitoring and feedback to prioritize updates and features for future development cycles, ensuring the platform continuously evolves to better serve its mission of connecting and empowering the 250k churches, 150k funeral homes, and 50k cemetery services.
+
 This ongoing monitoring and validation framework ensures the "Journey of Life" website remains stable, performs well, attracts the intended audience, and fulfills its transformative potential for the European faith and community services landscape.
